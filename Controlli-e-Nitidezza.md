@@ -19,15 +19,15 @@
 
 ---
 
-## Renderer Nitidezza WebGL (30 / 45 / 60 fps, solo In-Game)
+## Renderer WebGL2 AMD FidelityFX CAS (stile Better xCloud, solo In-Game)
 
-Per evitare la lentezza dei filtri CSS/SVG su Smart TV, l'app renderizza lo stream in partita attraverso un leggero shader **WebGL `1920×1080` a 5-tap in precisione `mediump` (FP16)** con controllo del frame rate (*frame pacing* tramite `requestVideoFrameCallback`).
+Ispirato direttamente a `WebGL2Player` di **Better xCloud** (commit `ea4d19f`), l'app renderizza il gioco su un `<canvas>` **WebGL2** (`desynchronized: true`, `antialias: false`, triangolo fullscreen senza vertex buffer, upload texture `gl.RGB`, shader AMD FidelityFX **CAS** 5-tap + saturazione Rec.709) ridimensionando il `<video>` sottostante a **`1×1` pixel** su Android TV per evitare il doppio compositing 1080p sulla GPU.
 
 La preferenza viene salvata localmente (`SharedPreferences`) e può essere cambiata al volo dal telecomando (**Indietro lungo ~0.5s** oppure **MENU / INFO / BLU**):
 
 | Livello | Etichetta Toast | Comportamento |
 | :--- | :--- | :--- |
-| **0** | `Filtro video: Nativo 60fps (Senza Filtro)` | WebGL spento: overlay hardware puro 60 fps + SDP H.264 High Profile 20 Mbps |
-| **1 (Default)** | `Filtro video: WebGL Nitido 30fps (Via di mezzo)` | **30 fps costanti (`32ms` pacing)** + nitidezza WebGL 5-tap: dimezza il carico GPU eliminando gli scatti |
-| **2** | `Filtro video: WebGL Nitido 45fps (Bilanciato)` | **45 fps (`21ms` pacing)** + nitidezza WebGL 5-tap |
-| **3** | `Filtro video: WebGL Nitido 60fps (Max)` | **60 fps pieni** + nitidezza WebGL 5-tap |
+| **0** | `Filtro video: Nativo 60fps (1080p-HQ Puro)` | WebGL2 spento: overlay hardware puro 60 fps + sessione `1080p-HQ` (`tizen`) + SDP 20 Mbps |
+| **1 (Default)** | `Filtro video: WebGL2 CAS 60fps (Better xCloud)` | **60 fps** WebGL2 AMD CAS (`desynchronized`, `antialias: false`, video `1×1px`) |
+| **2** | `Filtro video: WebGL2 CAS 45fps (Bilanciato)` | Stesso shader WebGL2 AMD CAS limitato a **45 fps** (`21ms` pacing) |
+| **3** | `Filtro video: WebGL2 CAS 30fps (Fluido)` | Stesso shader WebGL2 AMD CAS limitato a **30 fps** (`32ms` pacing) |
