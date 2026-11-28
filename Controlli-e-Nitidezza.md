@@ -21,13 +21,13 @@
 
 ## Filtro Video Clarity Boost (solo In-Game)
 
-Per evitare cali di frame rate o lag sulla GPU della Smart TV, il filtro parte su **Disattivato (Zero Lag)** così Chromium mantiene l'overlay video hardware zero-copy a 60 fps pieni. Se desideri più contrasto o definizione (a seconda della potenza della GPU della TV), puoi cambiare preset al volo dal telecomando:
+Per offrire una **via di mezzo nitida senza il lag dei filtri pesanti**, l'app applica un filtro SVG `<feConvolveMatrix>` a **singolo passaggio** limitato esattamente alla superficie video (`x="0%" y="0%" width="100%" height="100%"`, senza passaggi extra di contrasto/saturazione concatenati) su viewport allineato a `1920×1080`.
 
-La preferenza viene salvata localmente (`SharedPreferences`) e applicata automaticamente a ogni avvio.
+La preferenza viene salvata localmente (`SharedPreferences`) e può essere cambiata al volo dal telecomando (**Indietro lungo ~0.5s** oppure **MENU / INFO / BLU**):
 
 | Livello | Etichetta Toast | Comportamento e impatto GPU |
 | :--- | :--- | :--- |
-| **0 (Default)** | `Filtro video: Disattivato (Zero Lag)` | Nessun filtro CSS: mantiene l'overlay hardware zero-copy a 60 fps senza lag |
-| **1** | `Filtro video: Contrasto+ (Leggero)` | Solo `contrast(1.07) saturate(1.08)` senza convoluzione SVG: immagine più viva con impatto minimo |
-| **2** | `Filtro video: Nitidezza Leggera (GPU)` | Filtro SVG `<feConvolveMatrix>` leggero + contrasto/saturazione (più pesante sulla GPU) |
-| **3** | `Filtro video: Nitidezza Media (GPU)` | Filtro SVG `<feConvolveMatrix>` medio + contrasto/saturazione (massima nitidezza software/GPU) |
+| **0** | `Filtro video: Disattivato (Overlay Puro)` | Nessun filtro CSS: overlay hardware puro 60 fps + H.264 High Profile + scala esatta 1:2 su 4K |
+| **1 (Default)** | `Filtro video: Bilanciato (Nitidezza Fast)` | Convoluzione SVG leggera a singolo passaggio (`0.34`) su `1920×1080`: nitido e reattivo |
+| **2** | `Filtro video: Nitidezza Media (Single-Pass)` | Convoluzione SVG media a singolo passaggio (`0.55`): maggiore definizione dei contorni |
+| **3** | `Filtro video: Contrasto+ (No SVG)` | Solo `contrast(1.07) saturate(1.08)` CSS senza convoluzione SVG |

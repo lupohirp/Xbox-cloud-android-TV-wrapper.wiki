@@ -25,10 +25,10 @@ All'avvio della partita, un Toast mostra la risoluzione reale ricevuta dal serve
 
 ---
 
-## Modalità Menu vs. Modalità In-Game
+## Modalità Menu vs. Modalità In-Game (e H.264 High Profile)
 
 * **Nei Menu:** il viewport viene impostato a `1280px` scalato allo schermo TV, così card, copertine e testi risultano grandi e leggibili dal divano anche su TV 4K.
-* **In-Game:** lo switch alla risoluzione piena del profilo (`1920px` o `2560px`) + CSS `100vw × 100vh` (`object-fit: contain`) + filtro Clarity Boost si attiva **solo sul flusso WebRTC reale** (`video.srcObject != null` o percorso `/launch/`), ignorando trailer e video pubblicitari.
+* **In-Game:** l'app imposta la priorità WebRTC su **H.264 High Profile** (`profile-level-id=64...`, poi Main `4d...`) per avere una compressione molto più pulita a 60 fps, e mantiene il viewport a `1920×1080` (scaling intero esatto `1:2` su TV 4K, passando a `2560×1440` solo se lo stream ricevuto è effettivamente `1440p`). Il tutto si attiva **solo sul flusso WebRTC reale** (`video.srcObject != null` o percorso `/launch/`), ignorando trailer e video pubblicitari.
 
 ---
 
@@ -41,5 +41,5 @@ Se in alto compare il banner nativo di xCloud *"Decodifica prestazioni"* (*Decod
 ## Consigli specifici per Sony Bravia 3 (Google TV 4K)
 
 * **Modalità Immagine:** imposta **Gioco** dalle Impostazioni Rapide Sony per ridurre l'input lag al minimo.
-* **Reality Creation:** imposta su **Manuale** (valore `20–40`) direttamente dal menu TV mantenendo il filtro app su **Disattivato (Zero Lag)** (o **Contrasto+ (Leggero)**): in questo modo l'upscaling/nitidezza viene eseguito dal processore hardware Sony a zero latenza senza appesantire la GPU della WebView.
-* **Regolazione nitidezza dal telecomando Bravia:** poiché Google TV intercetta il tasto Impostazioni Rapide a livello di sistema, il modo più immediato per cambiare livello (`Disattivata` / `Leggera` / `Media` / `Forte`) in gioco è **tenere premuto il tasto Indietro del telecomando TV per ~0.5 secondi**.
+* **Reality Creation:** imposta su **Manuale** (valore `15–30`) dal menu TV in abbinamento a **Bilanciato (Nitidezza Fast)** (oppure **Disattivato (Overlay Puro)** se vuoi delegare tutto al processore Sony senza alcun filtro WebView).
+* **Regolazione filtro dal telecomando Bravia:** poiché Google TV intercetta il tasto Impostazioni Rapide a livello di sistema, il modo più immediato per cambiare preset (`Disattivato (Overlay Puro)` / `Bilanciato (Nitidezza Fast)` / `Nitidezza Media (Single-Pass)` / `Contrasto+ (No SVG)`) in gioco è **tenere premuto il tasto Indietro del telecomando TV per ~0.5 secondi**.
