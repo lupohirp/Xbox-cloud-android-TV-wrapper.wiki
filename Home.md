@@ -5,9 +5,9 @@ Wrapper nativo **Android TV / Google TV** (minimo **Android TV 12 / API 31**) ba
 ## Funzionalità principali
 
 * **Android TV 12+ (`minSdk = 31`, `targetSdk = 35`)**: tema scuro fullscreen `#101010`, orientamento `landscape`, supporto `LEANBACK_LAUNCHER` (banner TV `320×180dp`) e `LAUNCHER` standard, `FLAG_KEEP_SCREEN_ON` e barra di sistema nascosta con `WindowInsetsControllerCompat`.
-* **Auto-Risoluzione intelligente (`720p` / `1080p` / `1440p`)**: seleziona automaticamente il profilo migliore in base a risoluzione fisica del display TV, decoder hardware H.264@60fps (`MediaCodecList`) e banda di rete (`ConnectivityManager`), mascherando User-Agent Windows Edge/Chrome + Client Hints (`WebSettingsCompat.setUserAgentMetadata`) + `navigator.platform = "Win32"`.
-* **Scaling dinamico Menu vs. In-Game (1:2 esatto su 4K)**: menu grandi e leggibili a `1280×720` nella libreria giochi, con viewport di gioco allineato a `1920×1080` (scala intera 1:2 su pannelli 4K, passando a `1440p` solo se lo stream ricevuto è realmente 1440p) e priorità automatica a **H.264 High Profile** in WebRTC.
-* **Filtro Video Clarity Boost (Single-Pass Fast)**: di default su **Bilanciato (Nitidezza Fast)** con convoluzione SVG a singolo passaggio ottimizzata su `1920×1080`, regolabile dal telecomando TV (incluso `Disattivato (Overlay Puro)`).
+* **Qualità 1080p HQ + Patch SDP**: seleziona automaticamente `1080p` / `720p` in base a display, decoder hardware H.264 (`MediaCodecList`) e banda (`ConnectivityManager`), applicando User-Agent Desktop + Client Hints (`Windows`), priorità **H.264 High Profile** (`6400`) e bitrate fino a **20 Mbps** (`b=AS:20000`).
+* **Scaling dinamico Menu vs. In-Game (1:2 esatto su 4K)**: menu grandi e leggibili a `1280×720` nella libreria giochi, con viewport di gioco a `1920×1080` (scala intera 1:2 su pannelli 4K) attivo **solo sullo stream WebRTC reale**.
+* **Renderer Nitidezza WebGL 30/45/60fps**: shader `mediump` a 5-tap leggero sulla GPU delle Smart TV, di default su **WebGL Nitido 30fps (Via di mezzo)** e regolabile al volo dal telecomando (`30fps` / `45fps` / `60fps` / `Nativo 60fps`).
 * **Supporto nativo Gamepad API**: focus persistente sulla WebView, protezione dal tasto **B** del controller (che non chiude l'app né torna indietro) e nessun reload al collegamento/scollegamento del pad Bluetooth.
 * **APK Release firmato in modo persistente**: build automatica su GitHub Actions con firma fissa e `versionCode` crescente, così gli aggiornamenti futuri si installano sopra la versione precedente mantenendo login e cookie Xbox.
 

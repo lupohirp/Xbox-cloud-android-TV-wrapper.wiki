@@ -19,15 +19,15 @@
 
 ---
 
-## Filtro Video Clarity Boost (solo In-Game)
+## Renderer Nitidezza WebGL (30 / 45 / 60 fps, solo In-Game)
 
-Per offrire una **via di mezzo nitida senza il lag dei filtri pesanti**, l'app applica un filtro SVG `<feConvolveMatrix>` a **singolo passaggio** limitato esattamente alla superficie video (`x="0%" y="0%" width="100%" height="100%"`, senza passaggi extra di contrasto/saturazione concatenati) su viewport allineato a `1920×1080`.
+Per evitare la lentezza dei filtri CSS/SVG su Smart TV, l'app renderizza lo stream in partita attraverso un leggero shader **WebGL `1920×1080` a 5-tap in precisione `mediump` (FP16)** con controllo del frame rate (*frame pacing* tramite `requestVideoFrameCallback`).
 
 La preferenza viene salvata localmente (`SharedPreferences`) e può essere cambiata al volo dal telecomando (**Indietro lungo ~0.5s** oppure **MENU / INFO / BLU**):
 
-| Livello | Etichetta Toast | Comportamento e impatto GPU |
+| Livello | Etichetta Toast | Comportamento |
 | :--- | :--- | :--- |
-| **0** | `Filtro video: Disattivato (Overlay Puro)` | Nessun filtro CSS: overlay hardware puro 60 fps + H.264 High Profile + scala esatta 1:2 su 4K |
-| **1 (Default)** | `Filtro video: Bilanciato (Nitidezza Fast)` | Convoluzione SVG leggera a singolo passaggio (`0.34`) su `1920×1080`: nitido e reattivo |
-| **2** | `Filtro video: Nitidezza Media (Single-Pass)` | Convoluzione SVG media a singolo passaggio (`0.55`): maggiore definizione dei contorni |
-| **3** | `Filtro video: Contrasto+ (No SVG)` | Solo `contrast(1.07) saturate(1.08)` CSS senza convoluzione SVG |
+| **0** | `Filtro video: Nativo 60fps (Senza Filtro)` | WebGL spento: overlay hardware puro 60 fps + SDP H.264 High Profile 20 Mbps |
+| **1 (Default)** | `Filtro video: WebGL Nitido 30fps (Via di mezzo)` | **30 fps costanti (`32ms` pacing)** + nitidezza WebGL 5-tap: dimezza il carico GPU eliminando gli scatti |
+| **2** | `Filtro video: WebGL Nitido 45fps (Bilanciato)` | **45 fps (`21ms` pacing)** + nitidezza WebGL 5-tap |
+| **3** | `Filtro video: WebGL Nitido 60fps (Max)` | **60 fps pieni** + nitidezza WebGL 5-tap |
