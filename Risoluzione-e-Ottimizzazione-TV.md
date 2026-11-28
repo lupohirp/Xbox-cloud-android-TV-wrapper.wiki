@@ -41,5 +41,5 @@ Se in alto compare il banner nativo di xCloud *"Decodifica prestazioni"* (*Decod
 ## Consigli specifici per Sony Bravia 3 (Google TV 4K)
 
 * **Modalità Immagine:** imposta **Gioco** dalle Impostazioni Rapide Sony per ridurre l'input lag al minimo.
-* **Reality Creation:** imposta su **Manuale** (valore `15–30`) in combinazione con Clarity Boost su **Media** o **Leggera** per ottenere l'upscaling migliore da 1080p/1440p a 4K senza introdurre aloni artificiali.
+* **Reality Creation:** imposta su **Manuale** (valore `20–40`) direttamente dal menu TV mantenendo il filtro app su **Disattivato (Zero Lag)** (o **Contrasto+ (Leggero)**): in questo modo l'upscaling/nitidezza viene eseguito dal processore hardware Sony a zero latenza senza appesantire la GPU della WebView.
 * **Regolazione nitidezza dal telecomando Bravia:** poiché Google TV intercetta il tasto Impostazioni Rapide a livello di sistema, il modo più immediato per cambiare livello (`Disattivata` / `Leggera` / `Media` / `Forte`) in gioco è **tenere premuto il tasto Indietro del telecomando TV per ~0.5 secondi**.

@@ -19,15 +19,15 @@
 
 ---
 
-## Filtro Nitidezza Clarity Boost (solo In-Game)
+## Filtro Video Clarity Boost (solo In-Game)
 
-Per ridurre l'effetto morbido/"burroso" tipico della compressione video WebRTC sugli schermi 4K di grandi dimensioni, l'app applica via GPU un filtro SVG `<feConvolveMatrix>` combinato a una leggera regolazione di contrasto e saturazione **esclusivamente sull'elemento `<video>` durante il gioco** (i menu della libreria restano nativi e nitidi).
+Per evitare cali di frame rate o lag sulla GPU della Smart TV, il filtro parte su **Disattivato (Zero Lag)** così Chromium mantiene l'overlay video hardware zero-copy a 60 fps pieni. Se desideri più contrasto o definizione (a seconda della potenza della GPU della TV), puoi cambiare preset al volo dal telecomando:
 
 La preferenza viene salvata localmente (`SharedPreferences`) e applicata automaticamente a ogni avvio.
 
-| Livello | Etichetta Toast | Comportamento |
+| Livello | Etichetta Toast | Comportamento e impatto GPU |
 | :--- | :--- | :--- |
-| **0** | `Nitidezza: Disattivata` | Nessun filtro applicato allo stream video |
-| **1** | `Nitidezza: Leggera` | Affilatura leggera (`contrast(1.03) saturate(1.04)`) |
-| **2 (Default)** | `Nitidezza: Media` | Bilanciamento consigliato per TV 4K (`contrast(1.05) saturate(1.06)`) |
-| **3** | `Nitidezza: Forte` | Massima definizione dei contorni (`contrast(1.08) saturate(1.08)`) |
+| **0 (Default)** | `Filtro video: Disattivato (Zero Lag)` | Nessun filtro CSS: mantiene l'overlay hardware zero-copy a 60 fps senza lag |
+| **1** | `Filtro video: Contrasto+ (Leggero)` | Solo `contrast(1.07) saturate(1.08)` senza convoluzione SVG: immagine più viva con impatto minimo |
+| **2** | `Filtro video: Nitidezza Leggera (GPU)` | Filtro SVG `<feConvolveMatrix>` leggero + contrasto/saturazione (più pesante sulla GPU) |
+| **3** | `Filtro video: Nitidezza Media (GPU)` | Filtro SVG `<feConvolveMatrix>` medio + contrasto/saturazione (massima nitidezza software/GPU) |
