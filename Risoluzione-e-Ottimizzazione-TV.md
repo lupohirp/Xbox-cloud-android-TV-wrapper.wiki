@@ -19,7 +19,10 @@ Inoltre, seguendo l'approccio di **Better xCloud**:
 
 ## Modalità Menu vs. Modalità In-Game
 
-* **Nei Menu:** il viewport viene impostato a `1280px` scalato allo schermo TV, così card, copertine e testi risultano grandi e leggibili dal divano anche su TV 4K.
+* **Nei Menu (UI accelerata):**
+  * Il viewport viene impostato a `1280px` scalato allo schermo TV per avere testi e copertine leggibili dal divano.
+  * Un CSS dedicato disabilita i `backdrop-filter` (sfocature GPU costose), nasconde gli sfondi dinamici fullscreen (`BackgroundImageAbsoluteContainer`) e le animazioni delle card/frecce/dropdown, e mette in pausa eventuali video promo/trailer in background.
+  * Nessun `MutationObserver` sul `<body>`: l'observer controlla solo `<head>`, i log console (`log`/`info`/`debug`) vengono silenziati e le chiamate a host di telemetria (`browser.events.data.microsoft.com`, `vortex.data.microsoft.com`, `clarity.ms`, ecc.) vengono bloccate nativamente in `shouldInterceptRequest` (`204 No Content`).
 * **In-Game:** il viewport passa a `1920×1080` (solo sullo stream WebRTC reale `video.srcObject != null` o `/launch/`, ignorando spot e trailer) e attiva il renderer **WebGL2 AMD FidelityFX CAS** (`desynchronized: true`, `antialias: false`, video `1×1px`).
 
 ---
