@@ -1,4 +1,4 @@
-# Controlli e Nitidezza (Clarity Boost)
+# Controlli e Impostazioni Stream (stile Better xCloud)
 
 ## Supporto Gamepad API (`navigator.getGamepads()`)
 
@@ -8,26 +8,32 @@
 
 ---
 
-## Telecomando TV
+## Telecomando TV e Apertura Menu Impostazioni
 
-| Tasto Telecomando | Azione |
+| Input | Azione |
 | :--- | :--- |
-| **Frecce / OK** | Navigazione UI e menu |
-| **Indietro (pressione breve)** | Torna alla pagina precedente nella WebView; se non c'è cronologia, mostra un Toast e richiede una **seconda pressione entro 2 secondi** per uscire dall'app |
-| **Indietro (pressione prolungata ~0.5s)** | Cambia il livello del filtro nitidezza **Clarity Boost** |
-| **MENU / INFO / SETTINGS / BLU** | Cambia il livello del filtro nitidezza **Clarity Boost** (sui telecomandi in cui il tasto è inoltrato all'app) |
+| **Indietro (pressione breve)** | Se il menu impostazioni è aperto, **lo chiude**. Altrimenti torna alla pagina precedente nella WebView (o doppia pressione entro 2s per uscire dall'app) |
+| **Indietro (pressione prolungata ~0.5s)** | **Apre / Chiude il menu Impostazioni Stream (Better xCloud)** |
+| **MENU / INFO / SETTINGS / BLU** | **Apre / Chiude il menu Impostazioni Stream** |
+| **Pulsante `⚙️ Impostazioni` (in alto a destra)** | Apre il menu Impostazioni Stream nella libreria giochi |
+| **Nel menu Impostazioni** | Frecce / D-Pad (o stick/D-pad controller + **A**): seleziona e modifica valori; **Indietro / B**: chiude |
 
 ---
 
-## Renderer WebGL2 AMD FidelityFX CAS (stile Better xCloud, solo In-Game)
+## Le 11 opzioni del Menu Impostazioni Stream
 
-Ispirato direttamente a `WebGL2Player` di **Better xCloud** (commit `ea4d19f`), l'app renderizza il gioco su un `<canvas>` **WebGL2** (`desynchronized: true`, `antialias: false`, triangolo fullscreen senza vertex buffer, upload texture `gl.RGB`, shader AMD FidelityFX **CAS** 5-tap + saturazione Rec.709) ridimensionando il `<video>` sottostante a **`1×1` pixel** su Android TV per evitare il doppio compositing 1080p sulla GPU.
+Tutte le scelte vengono salvate in `localStorage` (`xbox_tv_bx_settings_v1`): le opzioni visive si applicano **in tempo reale** senza chiudere la partita; quelle marcate *(Richiede Ricarica)* richiedono **🔄 Salva e Ricarica Stream**.
 
-La preferenza viene salvata localmente (`SharedPreferences`) e può essere cambiata al volo dal telecomando (**Indietro lungo ~0.5s** oppure **MENU / INFO / BLU**):
-
-| Livello | Etichetta Toast | Comportamento |
-| :--- | :--- | :--- |
-| **0** | `Filtro video: Nativo 60fps (1080p-HQ Puro)` | WebGL2 spento: overlay hardware puro 60 fps + sessione `1080p-HQ` (`tizen`) + SDP 20 Mbps |
-| **1 (Default)** | `Filtro video: WebGL2 CAS 60fps (Better xCloud)` | **60 fps** WebGL2 AMD CAS (`desynchronized`, `antialias: false`, video `1×1px`) |
-| **2** | `Filtro video: WebGL2 CAS 45fps (Bilanciato)` | Stesso shader WebGL2 AMD CAS limitato a **45 fps** (`21ms` pacing) |
-| **3** | `Filtro video: WebGL2 CAS 30fps (Fluido)` | Stesso shader WebGL2 AMD CAS limitato a **30 fps** (`32ms` pacing) |
+| Opzione | Valori | Default | Effetto |
+| :--- | :--- | :--- | :--- |
+| **Player Video** | `Video (Default)` · `WebGL2 CAS (Compatibile TV)` · `WebGL2 CAS (Desync)` | `Video (Default)` | Sceglie tra decodifica `<video>` HTML5 nativa (con filtro SVG USM) o rendering su `<canvas>` WebGL2 AMD FidelityFX CAS |
+| **Nitidezza Clarity Boost** | `0 (Off)` .. `10` | `2` | Affilatura live (SVG Unsharp Mask in modalità `Video`, AMD CAS in `WebGL2`) |
+| **Limite FPS (solo WebGL2)** | `60 fps` · `45 fps` · `30 fps` | `60 fps` | Limita la frequenza di disegno del `<canvas>` WebGL2 per alleggerire la GPU |
+| **Contrasto** | `80%` .. `130%` (step `5%`) | `100%` | Regola il contrasto (`100%` = nessun filtro colore extra) |
+| **Saturazione** | `80%` .. `130%` (step `5%`) | `100%` | Regola la saturazione dei colori |
+| **Luminosità** | `80%` .. `130%` (step `5%`) | `100%` | Regola la luminosità dell'immagine |
+| **Risoluzione Stream** *(Ricarica)* | `1080p (Default)` · `1080p-HQ (Tizen)` · `720p` | `1080p (Default)` | `Default` usa la negoziazione desktop standard (più compatibile); `1080p-HQ (Tizen)` forza il profilo `osName: "tizen"` |
+| **Profilo Codec H.264** *(Ricarica)* | `Default (Originale)` · `High / Main (4d/64)` · `Standard (42e)` · `Low (420)` | `Default (Originale)` | Ordina i profili SDP H.264 negoziati con i server xCloud |
+| **Bitrate Massimo** *(Ricarica)* | `Default (Auto)` · `20 / 15 / 12 / 10 / 8 Mbps` | `Default (Auto)` | Imposta `b=AS:` e `x-google-max-bitrate` nell'SDP video |
+| **Statistiche Stream in alto** | `OFF` · `ON` | `OFF` | Mostra in alto la barra live (`RIS`, `FPS`, `BITRATE`, `DECODE ms`, `PING`) |
+| **Velocizza Menu TV** | `ON` · `OFF` | `ON` | Disattiva `backdrop-filter`, sfondi dinamici pesanti e animazioni card nei menu |
